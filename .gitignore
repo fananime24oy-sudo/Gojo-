@@ -1,0 +1,19 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Android Studio / Gradle build outputs
+android-studio/.gradle/
+android-studio/build/
+android-studio/app/build/
+android-studio/local.properties
+android-studio/.idea/
+*.apk
+*.aab
+!android-studio/gradle/wrapper/gradle-wrapper.jar
+

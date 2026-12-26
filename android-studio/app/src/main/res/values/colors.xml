@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="midnight_canvas">#FF09070F</color>
+    <color name="midnight_surface">#FF151120</color>
+    <color name="rose_accent">#FFF27EB0</color>
+    <color name="rose_dark">#FFC93A78</color>
+    <color name="light_canvas">#FFFFF8FA</color>
+</resources>

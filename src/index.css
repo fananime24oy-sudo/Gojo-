@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif-note: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-mono-rain: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #050508;
+    color: #f8f5f7;
+    font-family: var(--font-sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-note {
+  font-family: var(--font-serif-note);
+}
+
+.font-rain {
+  font-family: var(--font-mono-rain);
+}
+
+/* 3D Greeting Card Mechanics */
+.card-perspective {
+  perspective: 1800px;
+}
+
+.card-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.card-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Gentle animations */
+@keyframes floatHeartUp {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.7) rotate(-8deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(var(--drift-x, 16px), -45vh, 0) scale(1.05) rotate(8deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(calc(var(--drift-x, 16px) * -0.5), -102vh, 0) scale(0.85) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes candleFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scale(1.08, 0.94) rotate(2deg);
+    opacity: 1;
+  }
+  55% {
+    transform: scale(0.95, 1.1) rotate(-1deg);
+    opacity: 0.88;
+  }
+  80% {
+    transform: scale(1.06, 0.98) rotate(3deg);
+    opacity: 1;
+  }
+}
+
+@keyframes catBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+@keyframes strumArm {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes musicNoteRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6) rotate(-10deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(var(--note-x, 22px), -74px, 0) scale(1.1) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes mosaicPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.028);
+  }
+}
+
+@keyframes softPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes cardHandPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes sceneEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.975) translate3d(0, 12px, 0);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+    filter: blur(0px);
+  }
+}
+
+@keyframes pageFlipGlide {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(-12deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes haloBreathe {
+  0%, 100% {
+    opacity: 0.34;
+    transform: scale(0.99);
+  }
+  50% {
+    opacity: 0.62;
+    transform: scale(1.022);
+  }
+}
+
+@keyframes shootingStar {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(0.4);
+  }
+  8% {
+    opacity: 0.9;
+    transform: translate3d(-40px, 25px, 0) rotate(-32deg) scaleX(1);
+  }
+  30% {
+    opacity: 0;
+    transform: translate3d(-240px, 150px, 0) rotate(-32deg) scaleX(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-240px, 150px, 0) rotate(-32deg) scaleX(0.7);
+  }
+}
+
+.animate-float-heart {
+  animation: floatHeartUp var(--heart-dur, 7.5s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-candle-flame {
+  transform-origin: center bottom;
+  animation: candleFlicker 1.05s ease-in-out infinite;
+}
+
+.animate-cat-bob {
+  transform-origin: center bottom;
+  animation: catBob 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-strum-arm {
+  transform-origin: 96px 128px;
+  animation: strumArm 0.48s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-music-note {
+  animation: musicNoteRise 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-mosaic-pulse {
+  animation: mosaicPulse 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-soft-pop {
+  animation: softPopIn 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scene-enter {
+  animation: sceneEnter 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-page-glide {
+  transform-origin: center center;
+  animation: pageFlipGlide 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-halo-breathe {
+  transform-origin: center center;
+  animation: haloBreathe 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.animate-shooting-star {
+  animation: shootingStar var(--star-dur, 9s) linear infinite;
+}
+
+.animate-heart-pulse {
+  transform-origin: center center;
+  animation: cardHandPulse 1.7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Custom sleek scrollbar for customize drawer */
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-heart,
+  .animate-candle-flame,
+  .animate-cat-bob,
+  .animate-strum-arm,
+  .animate-music-note,
+  .animate-mosaic-pulse,
+  .animate-heart-pulse,
+  .animate-scene-enter,
+  .animate-page-glide,
+  .animate-halo-breathe,
+  .animate-shooting-star {
+    animation: none;
+  }
+}

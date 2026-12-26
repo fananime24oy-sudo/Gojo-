@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Birthday Surprise</string>
+    <string name="app_tagline">Celebrate Your Best Friend</string>
+    <string name="default_recipient">Sonu</string>
+    <string name="default_sender">Your best friend</string>
+</resources>

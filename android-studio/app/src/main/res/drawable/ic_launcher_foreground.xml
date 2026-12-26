@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Heart centered comfortably within the 66dp adaptive icon safe zone -->
+    <path
+        android:pathData="M54,75.5C54,75.5 31,61.8 31,45.8C31,38.4 36.8,32.5 44,32.5C48.4,32.5 52.1,34.8 54,38.3C55.9,34.8 59.6,32.5 64,32.5C71.2,32.5 77,38.4 77,45.8C77,61.8 54,75.5 54,75.5Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="34"
+                android:startY="32"
+                android:endX="74"
+                android:endY="75"
+                android:type="linear">
+                <item android:offset="0" android:color="#FFFFC4DE" />
+                <item android:offset="0.52" android:color="#FFF27EB0" />
+                <item android:offset="1" android:color="#FFC93A78" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Soft specular highlight -->
+    <path
+        android:pathData="M43.2,38.4C39.2,38.4 36.1,41.6 36.1,45.6"
+        android:strokeWidth="2.8"
+        android:strokeColor="#FFFFEEF6"
+        android:strokeAlpha="0.65"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+    <!-- Warm golden four-point sparkle -->
+    <path
+        android:pathData="M71,27L72.6,31.4L77,33L72.6,34.6L71,39L69.4,34.6L65,33L69.4,31.4Z"
+        android:fillColor="#FFFFE2A8" />
+</vector>
